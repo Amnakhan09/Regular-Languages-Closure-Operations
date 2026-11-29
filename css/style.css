@@ -1,0 +1,688 @@
+/* Google Font */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+
+/* Global Variables */
+
+/* ==============================
+   VIBRANT COLOR SYSTEM
+================================ */
+
+/* Deep Ocean + Automata Blueprint theme: light mode */
+:root {
+    color-scheme: light;
+    --primary: #087E8B;
+    --primary-dark: #066773;
+    --primary-light: #DDF3F5;
+    --secondary: #38BDF8;
+    --accent: #52D1DC;
+    --background: #EDF8FA;
+    --surface: #FFFFFF;
+    --text-primary: #123344;
+    --text-secondary: #587786;
+    --border: #CDE8EC;
+    --success: #059669;
+    --danger: #E05265;
+    --radius: 16px;
+    --shadow: 0 8px 30px rgba(8, 126, 139, 0.09);
+    --gradient: linear-gradient(135deg, #087E8B, #38BDF8);
+    --glow: 0 0 24px rgba(8, 126, 139, 0.14);
+
+    /* SVG diagram aliases */
+    --primary-color: var(--primary);
+    --card-bg: var(--surface);
+    --text-color: var(--text-primary);
+}
+
+
+/* ==============================
+   DARK MODE VARIABLES
+================================ */
+
+/* Deep Ocean: dark mode */
+body.dark-mode {
+    color-scheme: dark;
+    --primary: #52D1DC;
+    --primary-dark: #28A9B7;
+    --primary-light: #123B4C;
+    --secondary: #38BDF8;
+    --accent: #8BE9F0;
+    --background: #061A2B;
+    --surface: #0B2942;
+    --text-primary: #E6F7FF;
+    --text-secondary: #A7C5D8;
+    --border: #1B4563;
+    --success: #34D399;
+    --danger: #FB7185;
+    --shadow: 0 10px 32px rgba(0, 0, 0, 0.28);
+    --gradient: linear-gradient(135deg, #168AAD, #52D1DC);
+    --glow: 0 0 26px rgba(82, 209, 220, 0.16);
+
+    /* SVG diagram aliases */
+    --primary-color: var(--primary);
+    --card-bg: var(--surface);
+    --text-color: var(--text-primary);
+}
+
+
+/* ==============================
+   GLOBAL STYLES
+================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    margin: 0;
+
+    font-family: 'Inter', sans-serif;
+
+    background: var(--background);
+
+    color: var(--text-primary);
+
+    line-height: 1.6;
+
+    transition:
+        background 0.35s ease,
+        color 0.35s ease;
+
+}
+
+
+/* Smooth transitions */
+
+.card,
+.navbar,
+.operation-card,
+.form-group input,
+.form-group textarea,
+.simulation-result {
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease;
+
+}
+
+
+/* Global links */
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* Buttons */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+
+/* Footer */
+
+.footer {
+
+    text-align: center;
+
+    padding: 35px 20px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+    border-top: 1px solid var(--border);
+
+    background: var(--surface);
+
+}
+
+.footer span {
+    display: block;
+    margin-top: 5px;
+}
+
+
+/* Reset */
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+
+body {
+
+    font-family: 'Inter', sans-serif;
+
+    background: var(--background);
+
+    color: var(--text-primary);
+
+    line-height: 1.6;
+
+}
+
+
+/* Links */
+
+a {
+
+    text-decoration: none;
+
+    color: inherit;
+
+}
+
+
+/* Buttons */
+
+button {
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    border: none;
+
+}
+
+
+/* Inputs */
+
+input,
+textarea {
+
+    font-family: inherit;
+
+}
+
+
+/* Footer */
+
+.footer {
+
+    text-align: center;
+
+    padding: 35px 20px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+    border-top: 1px solid var(--border);
+
+}
+
+
+.footer span {
+
+    display: block;
+
+    margin-top: 5px;
+
+}
+
+/* =====================================================
+   ANIMATED AUTOMATA BACKGROUND (CSS-only, UI layer)
+   Put image at: assets/images/automata-bg.png
+   This does not modify any DFA / simulation functions.
+===================================================== */
+
+body {
+    background-color: var(--background);
+    position: relative;
+}
+
+/* Image + soft animated light are placed behind the page content. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(239, 248, 255, 0.90), rgba(239, 248, 255, 0.90)),
+        url("../assets/images/automata-bg.png");
+    background-size: cover, cover;
+    background-position: center, center;
+    background-repeat: no-repeat;
+    animation: automataImageDrift 28s ease-in-out infinite alternate;
+}
+
+body.dark-mode::before {
+    background-image:
+        linear-gradient(rgba(3, 17, 33, 0.78), rgba(3, 17, 33, 0.78)),
+        url("../assets/images/automata-bg.png");
+}
+
+/* Moving cyan-blue light blooms */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 18% 24%, rgba(14, 165, 233, 0.16), transparent 34%),
+        radial-gradient(ellipse at 82% 72%, rgba(6, 182, 212, 0.13), transparent 36%),
+        linear-gradient(112deg, transparent 38%, rgba(103, 232, 249, 0.09) 50%, transparent 62%);
+    background-size: 180% 180%, 180% 180%, 250% 100%;
+    background-position: 0% 0%, 100% 100%, 150% 0;
+    animation: automataGlowFlow 16s ease-in-out infinite alternate, automataScan 14s linear infinite;
+}
+
+/* Keep all interface elements above the animated background. */
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Navbar retains its sticky stacking priority from layout.css. */
+.navbar {
+    z-index: 100;
+}
+
+@keyframes automataGlowFlow {
+    0% { background-position: 0% 0%, 100% 100%, 150% 0; opacity: 0.55; }
+    50% { opacity: 0.9; }
+    100% { background-position: 100% 100%, 0% 0%, -150% 0; opacity: 0.7; }
+}
+
+@keyframes automataScan {
+    from { background-position: 0% 0%, 100% 100%, 150% 0; }
+    to { background-position: 0% 0%, 100% 100%, -150% 0; }
+}
+
+@keyframes automataImageDrift {
+    from { background-position: center, 48% 50%; }
+    to { background-position: center, 52% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before, body::after { animation: none; }
+}
+
+
+
+/* =========================================
+   BLACK NEON AUTOMATA THEME
+   Visual overrides only — functionality safe
+========================================= */
+
+body.dark-mode {
+    color-scheme: dark;
+
+    --primary: #A78BFA;
+    --primary-dark: #8B5CF6;
+    --primary-light: #211638;
+
+    --secondary: #22D3EE;
+    --accent: #E879F9;
+
+    --background: #050505;
+    --surface: #101013;
+
+    --text-primary: #F5F5F7;
+    --text-secondary: #A1A1AA;
+
+    --border: #292532;
+
+    --success: #34D399;
+    --danger: #FB7185;
+
+    --shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+    --gradient: linear-gradient(135deg, #8B5CF6, #22D3EE);
+    --glow: 0 0 28px rgba(139, 92, 246, 0.22);
+
+    --primary-color: var(--primary);
+    --card-bg: var(--surface);
+    --text-color: var(--text-primary);
+}
+
+/* Truly black background with subtle automata image */
+body.dark-mode::before {
+    background-image:
+        linear-gradient(
+            rgba(3, 3, 5, 0.94),
+            rgba(3, 3, 5, 0.94)
+        ),
+        url("../assets/images/automata-bg.png");
+
+    background-size: cover, cover;
+    background-position: center, center;
+}
+
+/* Moving neon violet + cyan atmosphere */
+body.dark-mode::after {
+    background:
+        radial-gradient(
+            ellipse at 15% 20%,
+            rgba(139, 92, 246, 0.16),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 85% 75%,
+            rgba(34, 211, 238, 0.13),
+            transparent 40%
+        ),
+        linear-gradient(
+            115deg,
+            transparent 35%,
+            rgba(232, 121, 249, 0.07) 49%,
+            rgba(34, 211, 238, 0.09) 51%,
+            transparent 65%
+        );
+
+    background-size: 180% 180%, 180% 180%, 250% 100%;
+    animation:
+        neonAtmosphere 18s ease-in-out infinite alternate,
+        neonScan 14s linear infinite;
+}
+
+/* Smooth theme transitions */
+body,
+.card,
+.navbar,
+.operation-card,
+.form-group input,
+.form-group textarea,
+button,
+.simulation-result {
+    transition:
+        background-color 0.35s ease,
+        color 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease,
+        transform 0.3s ease;
+}
+
+/* Card hover — subtle lift */
+body.dark-mode .card,
+body.dark-mode .operation-card {
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .card:hover,
+body.dark-mode .operation-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(167, 139, 250, 0.65);
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.5),
+        0 0 22px rgba(139, 92, 246, 0.12);
+}
+
+/* Inputs */
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+    background: #0B0B0E;
+    color: var(--text-primary);
+    border-color: #34303D;
+}
+
+body.dark-mode input:focus,
+body.dark-mode textarea:focus,
+body.dark-mode select:focus {
+    outline: none;
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
+}
+
+/* Buttons */
+body.dark-mode button:hover {
+    box-shadow: 0 0 18px rgba(139, 92, 246, 0.22);
+}
+
+/* Neon animations */
+@keyframes neonAtmosphere {
+    0% {
+        background-position: 0% 0%, 100% 100%, 150% 0;
+        opacity: 0.55;
+    }
+
+    50% {
+        opacity: 0.9;
+    }
+
+    100% {
+        background-position: 100% 100%, 0% 0%, -150% 0;
+        opacity: 0.7;
+    }
+}
+
+@keyframes neonScan {
+    from {
+        background-position: 0% 0%, 100% 100%, 150% 0;
+    }
+
+    to {
+        background-position: 0% 0%, 100% 100%, -150% 0;
+    }
+}
+
+/* Respect accessibility settings */
+@media (prefers-reduced-motion: reduce) {
+    body.dark-mode::before,
+    body.dark-mode::after {
+        animation: none !important;
+    }
+
+    body,
+    body * {
+        transition: none !important;
+    }
+}
+
+
+
+/* =========================================
+   NEON AUTOMATA SVG ANIMATIONS
+========================================= */
+
+.automaton-svg {
+    overflow: visible;
+}
+
+/* State circles: violet glow + subtle pulse */
+.automaton-svg .state-circle {
+    fill: #101014;
+    stroke: #A78BFA;
+    stroke-width: 2.5;
+
+    filter:
+        drop-shadow(0 0 5px rgba(167, 139, 250, 0.55))
+        drop-shadow(0 0 13px rgba(139, 92, 246, 0.25));
+
+    transform-box: fill-box;
+    transform-origin: center;
+
+    animation:
+        stateAppear 0.7s ease-out both,
+        statePulse 3.5s ease-in-out infinite;
+}
+
+/* Final state: brighter double ring */
+.automaton-svg .final-state-circle {
+    fill: none;
+    stroke: #22D3EE;
+    stroke-width: 2.2;
+
+    filter:
+        drop-shadow(0 0 5px rgba(34, 211, 238, 0.8))
+        drop-shadow(0 0 12px rgba(34, 211, 238, 0.35));
+
+    animation: finalGlow 2.4s ease-in-out infinite;
+}
+
+/* State labels */
+.automaton-svg .state-label {
+    fill: #F5F3FF;
+    font-weight: 700;
+    font-size: 15px;
+    paint-order: stroke;
+    stroke: #101014;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+}
+
+/* Transition arrows */
+.automaton-svg .transition-path {
+    fill: none;
+    stroke: #A78BFA;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+
+    filter:
+        drop-shadow(0 0 4px rgba(167, 139, 250, 0.65));
+
+    stroke-dasharray: 10 5;
+    animation:
+        pathAppear 1s ease-out both,
+        transitionFlow 2.8s linear infinite;
+    animation-delay: var(--animation-delay, 0s);
+}
+
+/* Arrowheads */
+.automaton-svg .arrowhead {
+    fill: #C4B5FD;
+    filter: drop-shadow(0 0 5px rgba(167, 139, 250, 0.7));
+}
+
+/* Initial arrow */
+.automaton-svg .initial-arrow {
+    fill: none;
+    stroke: #22D3EE;
+    stroke-width: 2.8;
+    stroke-linecap: round;
+
+    filter:
+        drop-shadow(0 0 5px rgba(34, 211, 238, 0.8))
+        drop-shadow(0 0 12px rgba(34, 211, 238, 0.3));
+
+    stroke-dasharray: 7 4;
+    animation: initialFlow 2s linear infinite;
+}
+
+/* Transition labels */
+.automaton-svg .transition-label {
+    fill: #67E8F9;
+    font-size: 14px;
+    font-weight: 700;
+
+    paint-order: stroke;
+    stroke: #050505;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+
+    filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.25));
+}
+
+/* State hover */
+.automaton-svg .state-node {
+    cursor: pointer;
+}
+
+.automaton-svg .state-node:hover .state-circle {
+    stroke: #22D3EE;
+    filter:
+        drop-shadow(0 0 8px rgba(34, 211, 238, 0.9))
+        drop-shadow(0 0 22px rgba(34, 211, 238, 0.5));
+}
+
+/* Animations */
+@keyframes stateAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.65);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes statePulse {
+    0%, 100% {
+        filter:
+            drop-shadow(0 0 5px rgba(167, 139, 250, 0.45))
+            drop-shadow(0 0 12px rgba(139, 92, 246, 0.2));
+    }
+
+    50% {
+        filter:
+            drop-shadow(0 0 9px rgba(167, 139, 250, 0.8))
+            drop-shadow(0 0 20px rgba(139, 92, 246, 0.4));
+    }
+}
+
+@keyframes finalGlow {
+    0%, 100% {
+        stroke: #22D3EE;
+        filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.55));
+    }
+
+    50% {
+        stroke: #67E8F9;
+        filter:
+            drop-shadow(0 0 9px rgba(34, 211, 238, 0.95))
+            drop-shadow(0 0 18px rgba(34, 211, 238, 0.45));
+    }
+}
+
+@keyframes pathAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes transitionFlow {
+    to {
+        stroke-dashoffset: -30;
+    }
+}
+
+@keyframes initialFlow {
+    to {
+        stroke-dashoffset: -22;
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .automaton-svg *,
+    .automaton-svg *::before,
+    .automaton-svg *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+

@@ -1,0 +1,385 @@
+/* Navbar */
+
+.navbar {
+
+    height: 75px;
+
+    background: var(--surface);
+
+    border-bottom: 1px solid var(--border);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 8%;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+
+}
+
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+}
+
+
+.logo-icon {
+
+    background: var(--primary);
+
+    color: white;
+
+    width: 38px;
+
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 10px;
+
+}
+
+
+.navbar nav {
+
+    display: flex;
+
+    gap: 30px;
+
+}
+
+
+.navbar nav a {
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+}
+
+
+.navbar nav a:hover {
+
+    color: var(--primary);
+
+}
+
+
+/* Main Container */
+
+.container {
+
+    max-width: 1250px;
+
+    margin: auto;
+
+    padding: 0 25px;
+
+}
+
+
+/* Hero */
+
+.hero {
+
+    text-align: center;
+
+    padding: 90px 20px 70px;
+
+}
+
+
+.hero h1 {
+
+    font-size: clamp(32px, 5vw, 55px);
+
+    line-height: 1.2;
+
+    margin: 20px 0;
+
+    font-weight: 800;
+
+    letter-spacing: -1.5px;
+
+}
+
+
+.hero h1 span {
+
+    display: block;
+
+    color: var(--primary);
+
+}
+
+
+.hero p {
+
+    max-width: 650px;
+
+    margin: auto;
+
+    color: var(--text-secondary);
+
+    font-size: 16px;
+
+}
+
+
+/* Sections */
+
+.section {
+
+    margin-bottom: 80px;
+
+    scroll-margin-top: 100px;
+
+}
+
+
+.section-heading {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 30px;
+
+}
+
+
+.section-heading h2 {
+
+    font-size: 25px;
+
+    font-weight: 700;
+
+}
+
+
+.section-heading p {
+
+    color: var(--text-secondary);
+
+    margin-top: 5px;
+
+    font-size: 14px;
+
+}
+
+
+/* DFA Grid */
+
+.dfa-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+
+}
+
+
+/* Operations */
+
+.operations-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 20px;
+
+}
+
+
+.action-container {
+
+    display: flex;
+
+    justify-content: center;
+
+    margin-top: 35px;
+
+}
+
+
+/* Results */
+
+.result-grid {
+
+    display: grid;
+
+    grid-template-columns: 1.3fr 1fr;
+
+    gap: 25px;
+
+}
+
+
+/* Simulation */
+
+.simulation-input {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    gap: 20px;
+
+}
+
+
+.simulation-input .form-group {
+
+    flex: 1;
+
+}
+
+
+/* Responsive */
+
+@media (max-width: 900px) {
+
+    .operations-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .dfa-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .navbar {
+
+        padding: 0 20px;
+
+    }
+
+    .navbar nav {
+
+        display: none;
+
+    }
+
+    .hero {
+
+        padding: 60px 10px;
+
+    }
+
+    .operations-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .result-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .simulation-input {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+}
+
+
+/* =========================================
+   COMPACT GENERATED AUTOMATON LAYOUT
+========================================= */
+
+.result-grid {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+}
+
+/* Let the result cards use their content height */
+.result-grid .result-card {
+    min-width: 0;
+    height: fit-content;
+}
+
+/* Input Automaton A and B side-by-side */
+#transitionTable {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
+}
+
+/* Compact spacing inside each automaton summary */
+#transitionTable .automaton-summary {
+    min-width: 0;
+    padding: 12px;
+    margin-bottom: 0;
+}
+
+/* Generated automaton summary gets full width */
+#transitionTable .automaton-summary:nth-child(3) {
+    grid-column: 1 / -1;
+}
+
+/* Transition table spans the full width */
+#transitionTable .transition-table {
+    grid-column: 1 / -1;
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    #transitionTable {
+        grid-template-columns: 1fr;
+    }
+
+    #transitionTable .automaton-summary:nth-child(3),
+    #transitionTable .transition-table {
+        grid-column: auto;
+    }
+}

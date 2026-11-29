@@ -1,0 +1,1103 @@
+/* Badge */
+
+.badge {
+
+    display: inline-block;
+
+    background: var(--primary-light);
+
+    color: var(--primary-dark);
+
+    padding: 7px 14px;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+}
+
+
+/* Cards */
+
+.card {
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    padding: 25px;
+
+    box-shadow: var(--shadow);
+
+}
+
+
+.card-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 25px;
+
+}
+
+
+.card-header h3 {
+
+    font-size: 20px;
+
+    margin-top: 5px;
+
+}
+
+
+.dfa-label {
+
+    font-size: 11px;
+
+    color: var(--primary);
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+}
+
+
+.card-icon {
+
+    width: 40px;
+
+    height: 40px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    border-radius: 10px;
+
+    font-weight: 700;
+
+}
+
+
+/* Form */
+
+.form-group {
+
+    margin-bottom: 20px;
+
+}
+
+
+.form-group label {
+
+    display: block;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    margin-bottom: 8px;
+
+}
+
+
+.form-group input,
+.form-group textarea {
+
+    width: 100%;
+
+    padding: 12px 14px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 9px;
+
+    background: #f8fafc;
+
+    color: var(--text-primary);
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.2s;
+
+}
+
+
+.form-group input:focus,
+.form-group textarea:focus {
+
+    border-color: var(--primary);
+
+    background: white;
+
+    box-shadow:
+        0 0 0 3px rgba(99, 102, 241, 0.1);
+
+}
+
+
+.form-group textarea {
+
+    resize: vertical;
+
+}
+
+
+.form-group small {
+
+    display: block;
+
+    margin-top: 7px;
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+}
+
+
+/* Operation Cards */
+
+.operation-card {
+
+    text-align: left;
+
+    padding: 25px;
+
+    background: white;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    transition: 0.25s;
+
+}
+
+
+.operation-card:hover {
+
+    border-color: var(--primary);
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 10px 30px rgba(99, 102, 241, 0.08);
+
+}
+
+
+.operation-card.active {
+
+    border: 2px solid var(--primary);
+
+    background: var(--primary-light);
+
+}
+
+
+.operation-symbol {
+
+    font-size: 35px;
+
+    color: var(--primary);
+
+    font-weight: 700;
+
+}
+
+
+.operation-card h3 {
+
+    margin: 15px 0 8px;
+
+    font-size: 17px;
+
+}
+
+
+.operation-card p {
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+    min-height: 60px;
+
+}
+
+
+.operation-formula {
+
+    display: inline-block;
+
+    margin-top: 15px;
+
+    padding: 6px 12px;
+
+    background: var(--primary-light);
+
+    color: var(--primary-dark);
+
+    border-radius: 6px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+
+/* Primary Button */
+
+.primary-btn {
+
+    background: var(--primary);
+
+    color: white;
+
+    padding: 14px 25px;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition: 0.2s;
+
+}
+
+
+.primary-btn:hover {
+
+    background: var(--primary-dark);
+
+    transform: translateY(-2px);
+
+}
+
+
+.primary-btn:disabled {
+
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+}
+
+
+/* Results */
+
+.result-card h3 {
+
+    margin-bottom: 20px;
+
+    font-size: 17px;
+
+}
+
+
+.diagram-container {
+
+    min-height: 300px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+.empty-state {
+
+    text-align: center;
+
+    color: #94a3b8;
+
+    padding: 30px;
+
+}
+
+
+.empty-state span {
+
+    display: block;
+
+    font-size: 40px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.empty-state p {
+
+    font-size: 13px;
+
+}
+
+
+/* Simulation */
+
+.simulation-card {
+
+    padding: 35px;
+
+}
+
+
+.simulation-result {
+
+    margin-top: 25px;
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    background: #f8fafc;
+
+    border: 1px dashed var(--border);
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+
+}
+
+
+/* ==============================
+   THEME TOGGLE BUTTON
+================================ */
+
+.navbar-right {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+
+}
+
+
+.theme-toggle {
+
+    width: 44px;
+
+    height: 44px;
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    font-size: 20px;
+
+    border: 1px solid var(--border);
+
+    transition: all 0.3s ease;
+
+}
+
+
+.theme-toggle:hover {
+
+    transform: rotate(15deg) scale(1.08);
+
+    box-shadow: var(--glow);
+
+}
+
+
+/* ==============================
+   NAVBAR
+================================ */
+
+.navbar {
+
+    background: var(--surface);
+
+    border-bottom: 1px solid var(--border);
+
+    backdrop-filter: blur(15px);
+
+}
+
+
+.navbar nav a {
+
+    color: var(--text-secondary);
+
+    transition: color 0.2s ease;
+
+}
+
+
+.navbar nav a:hover {
+
+    color: var(--primary);
+
+}
+
+
+/* ==============================
+   HERO SECTION
+================================ */
+
+.hero h1 span {
+
+    background: var(--gradient);
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+}
+
+
+.badge {
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    border: 1px solid var(--border);
+
+}
+
+
+/* ==============================
+   CARDS
+================================ */
+
+.card {
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    box-shadow: var(--shadow);
+
+}
+
+
+.card:hover {
+
+    border-color: var(--primary);
+
+}
+
+
+.card-icon {
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+}
+
+
+/* ==============================
+   INPUT FIELDS
+================================ */
+
+.form-group input,
+.form-group textarea {
+
+    background: var(--background);
+
+    color: var(--text-primary);
+
+    border: 1px solid var(--border);
+
+}
+
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+
+    color: var(--text-secondary);
+
+    opacity: 0.8;
+
+}
+
+
+.form-group input:focus,
+.form-group textarea:focus {
+
+    border-color: var(--primary);
+
+    background: var(--surface);
+
+    box-shadow: var(--glow);
+
+}
+
+
+/* ==============================
+   OPERATION CARDS
+================================ */
+
+.operation-card {
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    color: var(--text-primary);
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+.operation-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 4px;
+
+    background: var(--gradient);
+
+    opacity: 0;
+
+    transition: opacity 0.3s ease;
+
+}
+
+
+.operation-card:hover::before {
+
+    opacity: 1;
+
+}
+
+
+.operation-card:hover {
+
+    transform: translateY(-6px);
+
+    border-color: var(--primary);
+
+    box-shadow: var(--glow);
+
+}
+
+
+.operation-card.active {
+
+    border: 2px solid var(--primary);
+
+    background: var(--primary-light);
+
+    box-shadow: var(--glow);
+
+}
+
+
+.operation-symbol {
+
+    color: var(--primary);
+
+}
+
+
+.operation-formula {
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+}
+
+
+/* ==============================
+   PRIMARY BUTTON
+================================ */
+
+.primary-btn {
+
+    background: var(--gradient);
+
+    color: white;
+
+    padding: 14px 25px;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    box-shadow:
+        0 5px 18px rgba(108, 92, 231, 0.25);
+
+    transition: all 0.3s ease;
+
+}
+
+
+.primary-btn:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 28px rgba(108, 92, 231, 0.4);
+
+}
+
+
+.primary-btn:active {
+
+    transform: scale(0.97);
+
+}
+
+
+/* ==============================
+   RESULT SECTION
+================================ */
+
+.diagram-container {
+
+    background: var(--background);
+
+    border-radius: 12px;
+
+}
+
+
+.empty-state {
+
+    color: var(--text-secondary);
+
+}
+
+
+/* ==============================
+   SIMULATION RESULT
+================================ */
+
+.simulation-result {
+
+    background: var(--background);
+
+    border: 1px dashed var(--border);
+
+    color: var(--text-secondary);
+
+    border-radius: 12px;
+
+}
+
+
+/* ==============================
+   DARK MODE
+================================ */
+
+body.dark-mode .navbar {
+
+    background: rgba(21, 24, 39, 0.95);
+
+}
+
+
+body.dark-mode .operation-card {
+
+    background: #151827;
+
+}
+
+
+body.dark-mode .operation-card:hover {
+
+    background: #1b2035;
+
+}
+
+
+body.dark-mode .operation-card.active {
+
+    background: #292044;
+
+}
+
+
+body.dark-mode .diagram-container {
+
+    background: #101321;
+
+}
+
+
+body.dark-mode .simulation-result {
+
+    background: #101321;
+
+}
+
+
+body.dark-mode .primary-btn {
+
+    box-shadow:
+        0 5px 20px rgba(139, 92, 246, 0.2);
+
+}
+
+
+body.dark-mode .primary-btn:hover {
+
+    box-shadow:
+        0 8px 30px rgba(139, 92, 246, 0.4);
+
+}
+
+
+/* Transition Table */
+
+.transition-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 13px;
+
+}
+
+.transition-table th,
+.transition-table td {
+
+    padding: 12px;
+
+    text-align: center;
+
+    border: 1px solid var(--border);
+
+}
+
+.transition-table th {
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    font-weight: 700;
+
+}
+
+.transition-table td {
+
+    color: var(--text-primary);
+
+}
+
+.transition-table tbody tr:hover {
+
+    background: var(--primary-light);
+
+}
+
+
+.automaton-summary {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.automaton-summary h3 {
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+.result-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.result-tag {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(139, 92, 246, 0.15);
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+
+/* ============================================
+   ANIMATED STATE DIAGRAM
+============================================ */
+
+.automaton-svg {
+    width: 100%;
+    min-height: 320px;
+    display: block;
+    overflow: visible;
+}
+
+/* Transition arrows */
+
+.transition-path {
+    fill: none;
+    stroke: var(--primary-color, #8b5cf6);
+    stroke-width: 2.2;
+    stroke-dasharray: 500;
+    stroke-dashoffset: 500;
+    animation: drawTransition 0.9s ease forwards;
+    animation-delay: var(--animation-delay, 0s);
+}
+
+/* Arrowheads */
+
+.arrowhead {
+    fill: var(--primary-color, #8b5cf6);
+}
+
+/* State circles */
+
+.state-circle {
+    fill: var(--card-bg, #171827);
+    stroke: var(--primary-color, #8b5cf6);
+    stroke-width: 2.5;
+}
+
+/* Final state inner circle */
+
+.final-state-circle {
+    fill: none;
+    stroke: var(--primary-color, #8b5cf6);
+    stroke-width: 2;
+}
+
+/* State animation */
+
+.state-node {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: stateAppear 0.5s ease forwards;
+    animation-delay: var(--animation-delay, 0s);
+}
+
+/* State text */
+
+.state-label {
+    fill: var(--text-color, #ffffff);
+    font-size: 15px;
+    font-weight: 600;
+    text-anchor: middle;
+}
+
+/* Transition labels */
+
+.transition-label {
+    fill: var(--text-color, #ffffff);
+    font-size: 14px;
+    font-weight: 600;
+    text-anchor: middle;
+    paint-order: stroke;
+    stroke: var(--card-bg, #171827);
+    stroke-width: 5px;
+    stroke-linejoin: round;
+}
+
+/* Initial arrow */
+
+.initial-arrow {
+    fill: none;
+    stroke: var(--primary-color, #8b5cf6);
+    stroke-width: 2.5;
+}
+
+/* Animations */
+
+@keyframes drawTransition {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes stateAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Respect users who prefer reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .transition-path,
+    .state-node {
+        animation: none;
+        opacity: 1;
+        stroke-dashoffset: 0;
+    }
+
+}
+
+/* ==============================
+   DEEP OCEAN THEME OVERRIDES
+   Keeps component behavior unchanged
+================================ */
+
+.form-group input,
+.form-group textarea {
+    background: var(--surface);
+    color: var(--text-primary);
+    border-color: var(--border);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    background: var(--surface);
+    border-color: var(--primary);
+    box-shadow: var(--glow);
+}
+
+.operation-card {
+    background: var(--surface);
+    color: var(--text-primary);
+    border-color: var(--border);
+}
+
+.operation-card:hover {
+    background: var(--surface);
+    border-color: var(--primary);
+    box-shadow: var(--glow);
+}
+
+.operation-card.active {
+    background: var(--primary-light);
+    border-color: var(--primary);
+}
+
+.primary-btn {
+    background: var(--gradient);
+    box-shadow: 0 5px 18px rgba(8, 126, 139, 0.2);
+}
+
+.primary-btn:hover {
+    box-shadow: 0 8px 26px rgba(8, 126, 139, 0.28);
+}
+
+body.dark-mode .navbar {
+    background: var(--surface);
+}
+
+body.dark-mode .operation-card,
+body.dark-mode .operation-card:hover {
+    background: var(--surface);
+}
+
+body.dark-mode .operation-card.active {
+    background: var(--primary-light);
+}
+
+body.dark-mode .diagram-container,
+body.dark-mode .simulation-result {
+    background: var(--background);
+}
+
+body.dark-mode .primary-btn {
+    box-shadow: 0 5px 20px rgba(82, 209, 220, 0.12);
+}
+
+body.dark-mode .primary-btn:hover {
+    box-shadow: 0 8px 28px rgba(82, 209, 220, 0.22);
+}
+
+/* SVG labels stay readable in both modes */
+.transition-label {
+    stroke: var(--card-bg, var(--surface));
+}
+
+
+/* =========================================
+   COMPACT TRANSITION TABLE
+========================================= */
+
+.transition-table {
+    width: 100%;
+    font-size: 12px;
+    table-layout: auto;
+}
+
+.transition-table th,
+.transition-table td {
+    padding: 7px 9px;
+    line-height: 1.35;
+}
+
+/* Compact automaton details */
+.automaton-summary h3 {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.automaton-summary p {
+    margin-bottom: 5px;
+    font-size: 12px;
+}
+
+.automaton-summary .result-tags {
+    gap: 5px;
+    margin-bottom: 9px;
+}
+
+.automaton-summary .result-tag {
+    padding: 4px 8px;
+    font-size: 11px;
+}

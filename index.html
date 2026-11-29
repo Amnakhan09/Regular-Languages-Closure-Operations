@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Automata Simulator | Closure Operations</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">A</span>
+            <span>Automata Simulator</span>
+        </div>
+
+        <div class="navbar-right">
+
+    <nav>
+        <a href="#input-section">Input</a>
+        <a href="#operations">Operations</a>
+        <a href="#simulation">Simulation</a>
+    </nav>
+
+    <button
+        id="themeToggle"
+        class="theme-toggle"
+        aria-label="Toggle dark mode"
+        title="Toggle dark mode"
+    >
+        <span id="themeIcon">🌙</span>
+    </button>
+
+</div>
+
+    </header>
+
+
+    <!-- Main Container -->
+    <main class="container">
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <span class="badge">
+                CSET302 | Automata Theory
+            </span>
+
+            <h1>
+                Regular Language
+                <span>Closure Operations</span>
+            </h1>
+
+            <p>
+                Construct, visualize and simulate finite automata
+                using union, intersection, complement and difference.
+            </p>
+
+        </section>
+
+
+        <!-- DFA Input Section -->
+        <section id="input-section" class="section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Define Your Automata</h2>
+
+                    <p>
+                        Enter the states, alphabet and transitions
+                        of your finite automata.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="dfa-grid">
+
+                <!-- DFA A -->
+                <div class="card dfa-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <span class="dfa-label">AUTOMATON A</span>
+                            <h3>DFA A</h3>
+                        </div>
+
+                        <span class="card-icon">A</span>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="statesA">
+                            States
+                        </label>
+
+                        <input
+                            type="text"
+                            id="statesA"
+                            placeholder="q0, q1, q2"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="alphabetA">
+                            Alphabet
+                        </label>
+
+                        <input
+                            type="text"
+                            id="alphabetA"
+                            placeholder="0, 1"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="startA">
+                            Initial State
+                        </label>
+
+                        <input
+                            type="text"
+                            id="startA"
+                            placeholder="q0"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="finalA">
+                            Final States
+                        </label>
+
+                        <input
+                            type="text"
+                            id="finalA"
+                            placeholder="q1"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="transitionsA">
+                            Transitions
+                        </label>
+
+                        <textarea
+                            id="transitionsA"
+                            rows="5"
+                            placeholder="q0,0,q0&#10;q0,1,q1&#10;q1,0,q0&#10;q1,1,q1"
+                        ></textarea>
+
+                        <small>
+                            Format: currentState, symbol, nextState
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DFA B -->
+                <div class="card dfa-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <span class="dfa-label">AUTOMATON B</span>
+                            <h3>DFA B</h3>
+                        </div>
+
+                        <span class="card-icon">B</span>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="statesB">
+                            States
+                        </label>
+
+                        <input
+                            type="text"
+                            id="statesB"
+                            placeholder="p0, p1, p2"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="alphabetB">
+                            Alphabet
+                        </label>
+
+                        <input
+                            type="text"
+                            id="alphabetB"
+                            placeholder="0, 1"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="startB">
+                            Initial State
+                        </label>
+
+                        <input
+                            type="text"
+                            id="startB"
+                            placeholder="p0"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="finalB">
+                            Final States
+                        </label>
+
+                        <input
+                            type="text"
+                            id="finalB"
+                            placeholder="p1"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="transitionsB">
+                            Transitions
+                        </label>
+
+                        <textarea
+                            id="transitionsB"
+                            rows="5"
+                            placeholder="p0,0,p0&#10;p0,1,p1&#10;p1,0,p1&#10;p1,1,p0"
+                        ></textarea>
+
+                        <small>
+                            Format: currentState, symbol, nextState
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Operations Section -->
+        <section id="operations" class="section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Select Closure Operation</h2>
+
+                    <p>
+                        Choose the operation you want to perform.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="operations-grid">
+
+                <button
+                    class="operation-card"
+                    data-operation="union"
+                >
+
+                    <span class="operation-symbol">∪</span>
+
+                    <h3>Union</h3>
+
+                    <p>
+                        Accept strings belonging to either language.
+                    </p>
+
+                    <span class="operation-formula">
+                        L₁ ∪ L₂
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="operation-card"
+                    data-operation="intersection"
+                >
+
+                    <span class="operation-symbol">∩</span>
+
+                    <h3>Intersection</h3>
+
+                    <p>
+                        Accept strings belonging to both languages.
+                    </p>
+
+                    <span class="operation-formula">
+                        L₁ ∩ L₂
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="operation-card"
+                    data-operation="complement"
+                >
+
+                    <span class="operation-symbol">¬</span>
+
+                    <h3>Complement</h3>
+
+                    <p>
+                        Accept strings not belonging to the language.
+                    </p>
+
+                    <span class="operation-formula">
+                        L̅
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="operation-card"
+                    data-operation="difference"
+                >
+
+                    <span class="operation-symbol">−</span>
+
+                    <h3>Difference</h3>
+
+                    <p>
+                        Accept strings in L₁ but not in L₂.
+                    </p>
+
+                    <span class="operation-formula">
+                        L₁ − L₂
+                    </span>
+
+                </button>
+
+            </div>
+
+
+            <div class="action-container">
+
+                <button id="generateBtn" class="primary-btn">
+                    Generate Automaton →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Result Section -->
+        <section id="result-section" class="section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Generated Automaton</h2>
+
+                    <p>
+                        Your resulting automaton will appear here.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="result-grid">
+
+                <!-- State Diagram -->
+                <div class="card result-card">
+
+                    <h3>State Diagram</h3>
+
+                    <div id="stateDiagram" class="diagram-container">
+
+                        <div class="empty-state">
+
+                            <span>◎</span>
+
+                            <p>
+                                Your automaton diagram
+                                will appear here.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Transition Table -->
+                <div class="card result-card">
+
+                    <h3>Transition Table</h3>
+
+                    <div id="transitionTable">
+
+                        <div class="empty-state">
+
+                            <span>▤</span>
+
+                            <p>
+                                Transition table will appear here.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- String Simulation -->
+        <section id="simulation" class="section">
+
+            <div class="card simulation-card">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>String Simulation</h2>
+
+                        <p>
+                            Test your generated automaton
+                            with an input string.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="simulation-input">
+
+                    <div class="form-group">
+
+                        <label for="inputString">
+                            Input String
+                        </label>
+
+                        <input
+                            type="text"
+                            id="inputString"
+                            placeholder="Enter a string, e.g. 101"
+                        >
+
+                    </div>
+
+                    <button id="simulateBtn" class="primary-btn">
+                        Run Simulation
+                    </button>
+
+                </div>
+
+
+                <div id="simulationResult" class="simulation-result">
+
+                    <p>
+                        Simulation results will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <p>
+            Regular Language Closure Operations Simulator
+        </p>
+
+        <span>
+            CSET302 | Automata Theory and Computability
+        </span>
+
+    </footer>
+
+
+    <script type="module" src="js/main.js"></script>
+
+</body>
+
+</html>
